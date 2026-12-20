@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'amant Hotel Cần Thơ</title>
+<meta name="description" content="L'amant Hotel Cần Thơ: khách sạn dành cho người lớn tại Hưng Phú, Cái Răng. Phòng máy lạnh, WiFi miễn phí, lễ tân 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#5a1a2b; --wine-deep:#3a0f1b; --rose:#c98b8b; --gold:#c9a96a;
+    --cream:#faf5ef; --ink:#2b2024; --muted:#7a6a6e; --line:#ead9cf;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-weight:300}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
+  .eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  section{padding:96px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--wine);margin:10px 0 14px}
+  .sec-head p{color:var(--muted)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  nav.scrolled{background:rgba(58,15,27,.96);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:var(--serif);font-size:1.7rem;color:#fff;font-style:italic;letter-spacing:.02em}
+  .logo span{color:var(--gold);font-style:normal;font-size:.8rem;letter-spacing:.3em;margin-left:8px;font-family:var(--sans)}
+  .menu{display:flex;gap:32px;align-items:center}
+  .menu a{color:#f3e6e0;font-size:.92rem;font-weight:400}
+  .menu a:hover{color:var(--gold)}
+  .btn{display:inline-block;padding:13px 28px;border-radius:2px;font-weight:500;font-size:.9rem;letter-spacing:.06em;cursor:pointer;border:1px solid transparent;transition:.25s;font-family:var(--sans)}
+  .btn-gold{background:var(--gold);color:var(--wine-deep)}
+  .btn-gold:hover{background:#d9bc80}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;color:#fff;padding:0;
+    background:
+      linear-gradient(180deg,rgba(30,6,14,.55),rgba(30,6,14,.75)),
+      url("images/hero.jpg") center/cover,
+      radial-gradient(ellipse at 70% 30%,#8a3348 0%,#5a1a2b 40%,#2a0a13 100%)}
+  .hero-in{max-width:720px}
+  .hero h1{font-size:clamp(3rem,8vw,5.6rem);font-style:italic;font-weight:500;margin:18px 0 20px}
+  .hero p{font-size:1.1rem;color:#efdfd8;max-width:540px;margin-bottom:36px}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .badges{display:flex;gap:28px;margin-top:56px;flex-wrap:wrap;font-size:.88rem;color:#e6d3cb}
+  .badges b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold);font-weight:600}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .ph{border-radius:2px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+  .ph::after{content:attr(data-label);position:absolute;inset:auto 0 0 0;padding:10px 14px;font-size:.72rem;color:rgba(255,255,255,.7);letter-spacing:.1em}
+  .about-img{aspect-ratio:4/5;
+    background-image:url("images/about.jpg"),linear-gradient(135deg,#c98b8b,#5a1a2b)}
+  .about h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--wine);margin:10px 0 20px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .quote{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--wine);border-left:2px solid var(--gold);padding-left:20px;margin:28px 0}
+
+  /* ROOMS */
+  .rooms{background:#fff}
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .room{border:1px solid var(--line);background:var(--cream);transition:.3s}
+  .room:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(90,26,43,.12)}
+  .room .ph{aspect-ratio:4/3}
+  .r1{background-image:url("images/room-1.jpg"),linear-gradient(135deg,#d8b4a6,#8a3348)}
+  .r2{background-image:url("images/room-2.jpg"),linear-gradient(135deg,#c9a96a,#5a1a2b)}
+  .r3{background-image:url("images/room-3.jpg"),linear-gradient(135deg,#8a3348,#2a0a13)}
+  .room-body{padding:26px}
+  .room h3{font-size:1.6rem;color:var(--wine)}
+  .room .meta{font-size:.85rem;color:var(--muted);margin:6px 0 16px}
+  .room ul{list-style:none;font-size:.9rem;margin-bottom:22px}
+  .room li{padding:5px 0;border-bottom:1px dashed var(--line)}
+  .room li::before{content:"✦ ";color:var(--gold)}
+  .room-foot{display:flex;justify-content:space-between;align-items:center}
+  .price{font-family:var(--serif);font-size:1.5rem;color:var(--wine);font-weight:600}
+  .price small{font-family:var(--sans);font-size:.75rem;color:var(--muted);font-weight:300}
+  .btn-wine{background:var(--wine);color:#fff;padding:10px 20px;font-size:.82rem}
+  .btn-wine:hover{background:var(--wine-deep)}
+
+  /* AMENITIES */
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .amen{background:var(--cream);padding:34px 26px;text-align:center}
+  .amen .ic{font-size:1.9rem;margin-bottom:12px}
+  .amen h4{font-weight:500;font-size:1rem;color:var(--wine);margin-bottom:4px}
+  .amen p{font-size:.85rem;color:var(--muted)}
+
+  /* POLICY */
+  .policy{background:var(--wine-deep);color:#efdfd8}
+  .policy .sec-head h2{color:#fff}
+  .policy .sec-head p{color:#cdb5ad}
+  .pol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .pol{border:1px solid rgba(201,169,106,.3);padding:28px;text-align:center}
+  .pol b{display:block;font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:600}
+  .pol span{font-size:.88rem}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+  .info-list{list-style:none;margin:24px 0 32px}
+  .info-list li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .info-list .ic{width:42px;height:42px;flex:none;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center}
+  .info-list small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+  .map{width:100%;height:280px;border:0;filter:sepia(.25) saturate(.9)}
+  form{background:#fff;border:1px solid var(--line);padding:36px}
+  form h3{font-size:1.8rem;color:var(--wine);margin-bottom:6px}
+  form > p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{display:block;font-size:.8rem;font-weight:500;margin-bottom:6px;color:var(--ink)}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--cream);font-family:var(--sans);font-size:.92rem;margin-bottom:16px;border-radius:2px;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .form-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .form-btns .btn{flex:1;text-align:center}
+  .note{font-size:.8rem;color:var(--muted);margin-top:12px;min-height:1.2em}
+
+  footer{background:#22080f;color:#bfa79f;padding:48px 0 28px;font-size:.88rem}
+  .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+  .socials{display:flex;gap:18px}
+  .socials a:hover{color:var(--gold)}
+  .copy{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem}
+
+  .float-call{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
+  .float-call a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .fc-phone{background:var(--wine)} .fc-mess{background:#0a7cff} .fc-zalo{background:#0068ff;font-size:.75rem!important;font-weight:600}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:.8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .room-grid{grid-template-columns:1fr 1fr}
+    .amen-grid,.pol-grid{grid-template-columns:1fr 1fr}
+    .menu{position:fixed;top:76px;left:0;right:0;background:var(--wine-deep);flex-direction:column;padding:24px;gap:18px;display:none}
+    .menu.open{display:flex}
+    .burger{display:block}
+  }
+  @media (max-width:560px){
+    section{padding:70px 0}
+    .room-grid,.row{grid-template-columns:1fr}
+    .amen-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">L'amant<span>HOTEL</span></a>
+    <div class="menu" id="menu">
+      <a href="#about">Giới thiệu</a>
+      <a href="#rooms">Phòng</a>
+      <a href="#amenities">Tiện nghi</a>
+      <a href="#contact">Liên hệ</a>
+      <a href="#booking" class="btn btn-gold">Đặt phòng</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="eyebrow">Hưng Phú · Cái Răng · Cần Thơ</div>
+    <h1>L'amant Hotel</h1>
+    <p>Không gian riêng tư, ấm cúng dành cho người lớn giữa lòng Tây Đô. Phòng sạch, máy lạnh, WiFi miễn phí và lễ tân phục vụ suốt 24 giờ.</p>
+    <div class="actions">
+      <a href="#booking" class="btn btn-gold">Đặt phòng ngay</a>
+      <a href="#rooms" class="btn btn-ghost">Xem phòng</a>
+    </div>
+    <div class="badges">
+      <div><b>24/7</b>Lễ tân</div>
+      <div><b>Free</b>WiFi tốc độ cao</div>
+      <div><b>18+</b>Không gian riêng tư</div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="ph about-img reveal" data-label=""></div>
+    <div class="reveal">
+      <div class="eyebrow">Về chúng tôi</div>
+      <h2>Nơi dừng chân riêng tư ở Cần Thơ</h2>
+      <p>L'amant Hotel nằm tại khu dân cư Hưng Phú, quận Cái Răng, thuận tiện đi trung tâm Ninh Kiều, bến Ninh Kiều và chợ nổi Cái Răng.</p>
+      <p>Mỗi phòng có máy lạnh, phòng tắm riêng, TV, bàn làm việc và đồ dùng vệ sinh miễn phí. Khách sạn có thang máy, chỗ đậu xe và dịch vụ đưa đón (có phí).</p>
+      <div class="quote">"L'amant" nghĩa là người thương. Một góc nhỏ để bạn nghỉ ngơi và được là chính mình.</div>
+      <a href="#booking" class="btn btn-wine">Liên hệ đặt phòng</a>
+    </div>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Hạng phòng</div>
+      <h2>Chọn phòng cho bạn</h2>
+      <p>Tất cả phòng đều không hút thuốc, có máy lạnh, WiFi miễn phí và phòng tắm riêng.</p>
+    </div>
+    <div class="room-grid">
+      <!-- Sửa tên phòng, mô tả và giá cho đúng thực tế -->
+      <article class="room reveal">
+        <div class="ph r1"></div>
+        <div class="room-body">
+          <h3>Trung Hoa</h3>
+          <div class="meta">Tông đỏ trầm · gỗ tối · 2 khách</div>
+          <ul><li>Bồn tắm nằm đỏ chân vàng</li><li>Bàn trang điểm, gương đèn tròn</li><li>Máy lạnh, TV, WiFi miễn phí</li></ul>
+          <div class="room-foot">
+            <div class="price" data-price="trunghoa">Liên hệ <small>/ đêm</small></div>
+            <a href="#booking" class="btn btn-wine" data-room="Trung Hoa">Đặt</a>
+          </div>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="ph r2"></div>
+        <div class="room-body">
+          <h3>Indochine</h3>
+          <div class="meta">Tông xanh ngọc · nhiệt đới · 2 khách</div>
+          <ul><li>Tường xanh lá, tranh hoa lá Đông Dương</li><li>Bồn tắm nằm trong phòng</li><li>Máy lạnh, TV, WiFi miễn phí</li></ul>
+          <div class="room-foot">
+            <div class="price" data-price="indochine">Liên hệ <small>/ đêm</small></div>
+            <a href="#booking" class="btn btn-wine" data-room="Indochine">Đặt</a>
+          </div>
+        </div>
+      </article>
+      <article class="room reveal">
+        <div class="ph r3"></div>
+        <div class="room-body">
+          <h3>President</h3>
+          <div class="meta">Tông vàng be · phòng rộng nhất · 2 khách</div>
+          <ul><li>Giường lớn, đèn hắt ấm</li><li>Bồn tắm nằm chân vàng</li><li>Trang trí theo yêu cầu</li></ul>
+          <div class="room-foot">
+            <div class="price" data-price="president">Liên hệ <small>/ đêm</small></div>
+            <a href="#booking" class="btn btn-wine" data-room="President">Đặt</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Tiện nghi</div>
+      <h2>Mọi thứ bạn cần</h2>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen"><div class="ic">📶</div><h4>WiFi miễn phí</h4><p>Toàn khách sạn</p></div>
+      <div class="amen"><div class="ic">❄️</div><h4>Máy lạnh</h4><p>Tất cả các phòng</p></div>
+      <div class="amen"><div class="ic">🛎️</div><h4>Lễ tân 24/7</h4><p>Hỗ trợ mọi lúc</p></div>
+      <div class="amen"><div class="ic">🛗</div><h4>Thang máy</h4><p>Lên phòng dễ dàng</p></div>
+      <div class="amen"><div class="ic">🅿️</div><h4>Chỗ đậu xe</h4><p>Xe máy và ô tô</p></div>
+      <div class="amen"><div class="ic">🚐</div><h4>Đưa đón</h4><p>Có phí, đặt trước</p></div>
+      <div class="amen"><div class="ic">🚭</div><h4>Không hút thuốc</h4><p>Phòng sạch, thoáng</p></div>
+      <div class="amen"><div class="ic">💳</div><h4>Thanh toán thẻ</h4><p>Tiền mặt và thẻ</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="policy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Thông tin lưu trú</div>
+      <h2>Chính sách</h2>
+      <p>Vui lòng mang theo CCCD hoặc hộ chiếu khi nhận phòng.</p>
+    </div>
+    <div class="pol-grid reveal">
+      <div class="pol"><b>14:00</b><span>Nhận phòng (đến 22:00)</span></div>
+      <div class="pol"><b>11:00</b><span>Trả phòng</span></div>
+      <div class="pol"><b>18+</b><span>Chỉ dành cho người lớn</span></div>
+      <div class="pol"><b>✕</b><span>Không nhận thú cưng</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Liên hệ</div>
+      <h2 style="font-size:2.5rem;color:var(--wine);margin-top:10px">Ghé thăm chúng tôi</h2>
+      <ul class="info-list">
+        <li><div class="ic">📍</div><div><small>Địa chỉ</small>K30 Đường số 26, KDC Hưng Phú, Q. Cái Răng, TP. Cần Thơ</div></li>
+        <li><div class="ic">📞</div><div><small>Hotline</small><a href="#" class="js-phone-link"><span class="js-phone">0xxx xxx xxx</span></a></div></li>
+        <li><div class="ic">💬</div><div><small>Fanpage</small><a href="https://www.facebook.com/lamanthotelcantho" target="_blank" rel="noopener">facebook.com/lamanthotelcantho</a></div></li>
+      </ul>
+      <iframe class="map" loading="lazy" title="Bản đồ L'amant Hotel"
+        src="https://maps.google.com/maps?q=10.0106983015716,105.790891053128&z=16&output=embed"></iframe>
+    </div>
+
+    <form id="booking" class="reveal" onsubmit="return false">
+      <h3>Đặt phòng</h3>
+      <p>Điền thông tin, chúng tôi sẽ xác nhận qua điện thoại hoặc Messenger.</p>
+      <div class="row">
+        <div><label for="name">Họ tên</label><input id="name" required placeholder="Nguyễn Văn A"></div>
+        <div><label for="phone">Số điện thoại</label><input id="phone" type="tel" required placeholder="09xx xxx xxx"></div>
+      </div>
+      <div class="row">
+        <div><label for="in">Ngày nhận</label><input id="in" type="date" required></div>
+        <div><label for="out">Ngày trả</label><input id="out" type="date" required></div>
+      </div>
+      <div class="row">
+        <div><label for="room">Hạng phòng</label>
+          <select id="room"><option>Trung Hoa</option><option>Indochine</option><option>President</option></select></div>
+        <div><label for="qty">Số phòng</label><input id="qty" type="number" min="1" value="1"></div>
+      </div>
+      <label for="msg">Ghi chú</label>
+      <textarea id="msg" rows="3" placeholder="Giờ đến dự kiến, yêu cầu trang trí, đưa đón..."></textarea>
+      <div class="form-btns">
+        <button class="btn btn-wine" id="sendMess" type="button">Gửi qua Messenger</button>
+        <button class="btn btn-gold" id="sendZalo" type="button">Gửi qua Zalo</button>
+      </div>
+      <div class="note" id="note"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <a href="#top" class="logo">L'amant<span>HOTEL</span></a>
+      <div class="socials">
+        <a href="https://www.facebook.com/lamanthotelcantho" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" class="js-zalo-link" target="_blank" rel="noopener">Zalo</a>
+        <a href="#" class="js-phone-link">Gọi ngay</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr"></span> L'amant Hotel Cần Thơ · K30 Đường số 26, Hưng Phú, Cái Răng</div>
+  </div>
+</footer>
+
+<div class="float-call">
+  <a href="#" class="fc-zalo js-zalo-link" target="_blank" rel="noopener" title="Zalo">Zalo</a>
+  <a href="https://m.me/lamanthotelcantho" class="fc-mess" target="_blank" rel="noopener" title="Messenger">💬</a>
+  <a href="#" class="fc-phone js-phone-link" title="Gọi điện">📞</a>
+</div>
+
+<script>
+  /* ====== SỬA THÔNG TIN Ở ĐÂY ====== */
+  const CONFIG = {
+    phone: "0xxxxxxxxx",          // số hotline, ví dụ "0901234567"
+    phoneDisplay: "0xxx xxx xxx", // cách hiển thị
+    messenger: "lamanthotelcantho",
+    prices: { trunghoa: "", indochine: "", president: "" } // ví dụ "350.000đ"; để trống = "Liên hệ"
+  };
+  /* ================================== */
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.querySelectorAll(".js-phone").forEach(e => e.textContent = CONFIG.phoneDisplay);
+  document.querySelectorAll(".js-phone-link").forEach(a => a.href = "tel:" + CONFIG.phone);
+  document.querySelectorAll(".js-zalo-link").forEach(a => a.href = "https://zalo.me/" + CONFIG.phone);
+  Object.entries(CONFIG.prices).forEach(([k, v]) => {
+    const el = document.querySelector(`[data-price="${k}"]`);
+    if (el && v) el.innerHTML = `${v} <small>/ đêm</small>`;
+  });
+
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
+  addEventListener("scroll", onScroll); onScroll();
+
+  const menu = document.getElementById("menu");
+  document.getElementById("burger").onclick = () => menu.classList.toggle("open");
+  menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("open"));
+
+  // Chọn phòng từ thẻ phòng
+  document.querySelectorAll("[data-room]").forEach(b =>
+    b.addEventListener("click", () => document.getElementById("room").value = b.dataset.room));
+
+  // Ngày mặc định
+  const today = new Date(), tmr = new Date(Date.now() + 864e5);
+  const fmt = d => d.toISOString().slice(0, 10);
+  const inEl = document.getElementById("in"), outEl = document.getElementById("out");
+  inEl.min = fmt(today); inEl.value = fmt(today); outEl.value = fmt(tmr);
+  inEl.onchange = () => { outEl.min = inEl.value; if (outEl.value <= inEl.value) outEl.value = fmt(new Date(new Date(inEl.value).getTime() + 864e5)); };
+
+  function buildMessage() {
+    const v = id => document.getElementById(id).value.trim();
+    if (!v("name") || !v("phone")) { note.textContent = "Vui lòng nhập họ tên và số điện thoại."; return null; }
+    return `Xin chào L'amant Hotel, tôi muốn đặt phòng:
+- Họ tên: ${v("name")}
+- SĐT: ${v("phone")}
+- Nhận phòng: ${v("in")}
+- Trả phòng: ${v("out")}
+- Hạng phòng: ${v("room")} x ${v("qty")}
+${v("msg") ? "- Ghi chú: " + v("msg") : ""}`.trim();
+  }
+  const note = document.getElementById("note");
+  async function send(url) {
+    const m = buildMessage(); if (!m) return;
+    try { await navigator.clipboard.writeText(m); note.textContent = "Đã sao chép nội dung đặt phòng. Hãy dán vào khung chat và gửi."; }
+    catch { note.textContent = "Hãy gửi nội dung đặt phòng trong khung chat."; }
+    window.open(url, "_blank");
+  }
+  document.getElementById("sendMess").onclick = () => send("https://m.me/" + CONFIG.messenger);
+  document.getElementById("sendZalo").onclick = () => send("https://zalo.me/" + CONFIG.phone);
+
+  // Hiệu ứng hiện dần
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
