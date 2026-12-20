@@ -2,407 +2,855 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'amant Hotel Cần Thơ</title>
-<meta name="description" content="L'amant Hotel Cần Thơ: khách sạn dành cho người lớn tại Hưng Phú, Cái Răng. Phòng máy lạnh, WiFi miễn phí, lễ tân 24/7.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'amant Hotel Cần Thơ · Nghỉ theo giờ & theo ngày</title>
+<meta name="description" content="L'amant Hotel Cần Thơ: khách sạn dành cho người lớn tại Hưng Phú, Cái Răng. Nghỉ theo giờ hoặc theo ngày, phòng máy lạnh, WiFi miễn phí, lễ tân 24/7.">
+<meta name="theme-color" content="#3a0f1b">
+<meta property="og:title" content="L'amant Hotel Cần Thơ">
+<meta property="og:description" content="Không gian riêng tư dành cho người lớn tại Hưng Phú, Cái Răng. Nghỉ theo giờ hoặc theo ngày, lễ tân 24/7.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
   :root{
-    --wine:#5a1a2b; --wine-deep:#3a0f1b; --rose:#c98b8b; --gold:#c9a96a;
-    --cream:#faf5ef; --ink:#2b2024; --muted:#7a6a6e; --line:#ead9cf;
+    --wine:#5a1a2b; --wine-deep:#3a0f1b; --wine-ink:#22080f; --rose:#c98b8b; --gold:#c9a96a; --gold-l:#e2c891;
+    --cream:#faf5ef; --paper:#fff; --ink:#2b2024; --muted:#7a6a6e; --line:#ead9cf;
     --serif:"Cormorant Garamond",Georgia,serif; --sans:"Be Vietnam Pro",system-ui,sans-serif;
+    --r:10px; --shadow:0 18px 44px rgba(58,15,27,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-weight:300}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
-  .eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
-  section{padding:96px 0}
-  .sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
-  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--wine);margin:10px 0 14px}
-  .sec-head p{color:var(--muted)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  svg{width:18px;height:18px;flex:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+  .eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  section{padding:92px 0}
+  .head{text-align:center;max-width:660px;margin:0 auto 48px}
+  .head h2{font-size:clamp(2rem,4vw,2.9rem);color:var(--wine);margin:10px 0 12px}
+  .head p{color:var(--muted)}
+  .gold{color:var(--gold)}
+  .mute{color:var(--muted)}
+  [hidden]{display:none!important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.88rem;letter-spacing:.04em;border:1px solid transparent;transition:.25s;white-space:nowrap}
+  .btn-gold{background:var(--gold);color:var(--wine-ink)}
+  .btn-gold:hover{background:var(--gold-l)}
+  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-wine{background:var(--wine);color:#fff}
+  .btn-wine:hover{background:var(--wine-deep)}
+  .btn-line{border-color:var(--wine);color:var(--wine)}
+  .btn-line:hover{background:var(--wine);color:#fff}
+  .btn-sm{padding:9px 18px;font-size:.8rem}
 
   /* NAV */
-  nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
-  nav.scrolled{background:rgba(58,15,27,.96);backdrop-filter:blur(8px);box-shadow:0 2px 20px rgba(0,0,0,.2)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .logo{font-family:var(--serif);font-size:1.7rem;color:#fff;font-style:italic;letter-spacing:.02em}
-  .logo span{color:var(--gold);font-style:normal;font-size:.8rem;letter-spacing:.3em;margin-left:8px;font-family:var(--sans)}
-  .menu{display:flex;gap:32px;align-items:center}
-  .menu a{color:#f3e6e0;font-size:.92rem;font-weight:400}
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  .nav.scrolled,.nav.solid{background:rgba(34,8,15,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.25)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+  .logo{font-family:var(--serif);font-size:1.75rem;color:#fff;font-style:italic;letter-spacing:.02em;white-space:nowrap}
+  .logo span{color:var(--gold);font-style:normal;font-size:.72rem;letter-spacing:.32em;margin-left:8px;font-family:var(--sans);font-weight:600}
+  .menu{display:flex;gap:28px;align-items:center}
+  .menu a{color:#f3e6e0;font-size:.9rem;font-weight:400}
   .menu a:hover{color:var(--gold)}
-  .btn{display:inline-block;padding:13px 28px;border-radius:2px;font-weight:500;font-size:.9rem;letter-spacing:.06em;cursor:pointer;border:1px solid transparent;transition:.25s;font-family:var(--sans)}
-  .btn-gold{background:var(--gold);color:var(--wine-deep)}
-  .btn-gold:hover{background:#d9bc80}
-  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  .nav-r{display:flex;align-items:center;gap:12px}
+  .nav-tel{display:flex;align-items:center;gap:8px;color:#f3e6e0;font-size:.88rem;font-weight:500}
+  .nav-tel svg{color:var(--gold)}
+  .burger{display:none;width:42px;height:42px;border-radius:50%;color:#fff}
+  .burger span{display:block;width:20px;height:2px;background:currentColor;margin:4px auto;transition:.3s}
+
+  /* DRAWER */
+  .drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+  .drawer.open{visibility:visible}
+  .drawer-veil{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.3s}
+  .drawer.open .drawer-veil{opacity:1}
+  .drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(340px,86vw);background:var(--wine-ink);color:#f3e6e0;padding:22px;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column;gap:4px}
+  .drawer.open .drawer-panel{transform:none}
+  .drawer-x{align-self:flex-end;font-size:1.4rem;width:40px;height:40px}
+  .d-link{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:1rem}
+  .d-link span{color:var(--gold)}
+  .drawer .btn{margin-top:22px}
 
   /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;position:relative;color:#fff;padding:0;
-    background:
-      linear-gradient(180deg,rgba(30,6,14,.55),rgba(30,6,14,.75)),
-      url("images/hero.jpg") center/cover,
-      radial-gradient(ellipse at 70% 30%,#8a3348 0%,#5a1a2b 40%,#2a0a13 100%)}
-  .hero-in{max-width:720px}
-  .hero h1{font-size:clamp(3rem,8vw,5.6rem);font-style:italic;font-weight:500;margin:18px 0 20px}
-  .hero p{font-size:1.1rem;color:#efdfd8;max-width:540px;margin-bottom:36px}
-  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
-  .badges{display:flex;gap:28px;margin-top:56px;flex-wrap:wrap;font-size:.88rem;color:#e6d3cb}
-  .badges b{display:block;font-family:var(--serif);font-size:1.7rem;color:var(--gold);font-weight:600}
+  .hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;color:#fff;padding:120px 0 56px;overflow:hidden;background:var(--wine-ink)}
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease,transform 7s ease;transform:scale(1.06)}
+  .hero-bg img.on{opacity:1;transform:scale(1)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,8,15,.55) 0%,rgba(34,8,15,.35) 40%,rgba(34,8,15,.88) 100%)}
+  .hero-in{position:relative;z-index:2;width:100%}
+  .hero h1{font-size:clamp(3rem,8vw,5.8rem);font-style:italic;font-weight:500;margin:14px 0 10px}
+  .hero-sub{font-size:1.08rem;color:#efdfd8;max-width:560px}
+  .dots{position:absolute;z-index:3;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+  .dots button{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);transition:.3s}
+  .dots button.on{background:var(--gold);height:22px;border-radius:6px}
+
+  /* BOOKBAR */
+  .bookbar{margin-top:34px;background:rgba(255,255,255,.97);color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:1080px}
+  .modes{display:inline-flex;background:var(--cream);border-radius:999px;padding:4px;margin-bottom:12px}
+  .modes button{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted);transition:.25s}
+  .modes button[aria-selected="true"]{background:var(--wine);color:#fff}
+  .bgrid{display:grid;gap:10px;align-items:stretch}
+  .bgrid.day{grid-template-columns:1.3fr 1fr 1.3fr 1fr auto}
+  .bgrid.hour{grid-template-columns:1.3fr 1fr 1fr 1fr auto}
+  .f{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:#fff;display:flex;flex-direction:column;justify-content:center;min-height:62px}
+  .f:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.2)}
+  .f label,.f .lb{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .f input,.f select{border:0;background:none;font:inherit;font-weight:500;font-size:.95rem;color:var(--ink);padding:2px 0;width:100%;outline:none}
+  .stepper{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .stepper button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1rem;line-height:1}
+  .stepper button:hover{border-color:var(--gold);color:var(--wine)}
+  .stepper b{font-weight:600;font-size:.95rem}
+  .bgrid .btn{border-radius:12px;padding:0 28px;min-height:62px}
+  .bnote{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;padding:0 4px;font-size:.8rem;color:var(--muted)}
+  .bnote span{display:flex;align-items:center;gap:6px}
+  .bnote svg{width:15px;height:15px;color:var(--gold)}
+  .bnote b{color:var(--ink);font-weight:600}
+
+  /* STRIP */
+  .strip{background:var(--wine-ink);color:#e9d8d0;padding:26px 0}
+  .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .strip-in div{display:flex;align-items:center;gap:12px;font-size:.88rem}
+  .strip-in b{font-family:var(--serif);font-size:1.6rem;color:var(--gold);font-weight:600;line-height:1}
 
   /* ABOUT */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-  .ph{border-radius:2px;background-size:cover;background-position:center;position:relative;overflow:hidden}
-  .ph::after{content:attr(data-label);position:absolute;inset:auto 0 0 0;padding:10px 14px;font-size:.72rem;color:rgba(255,255,255,.7);letter-spacing:.1em}
-  .about-img{aspect-ratio:4/5;
-    background-image:url("images/about.jpg"),linear-gradient(135deg,#c98b8b,#5a1a2b)}
+  .about-img{position:relative}
+  .about-img img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;background:linear-gradient(135deg,#c98b8b,#5a1a2b)}
+  .about-img .tag{position:absolute;left:-18px;bottom:28px;background:var(--wine);color:#fff;padding:18px 22px;border-radius:var(--r);box-shadow:var(--shadow);font-size:.82rem}
+  .about-img .tag b{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--gold);line-height:1}
   .about h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--wine);margin:10px 0 20px}
   .about p{color:var(--muted);margin-bottom:16px}
-  .quote{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--wine);border-left:2px solid var(--gold);padding-left:20px;margin:28px 0}
+  .quote{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--wine);border-left:2px solid var(--gold);padding-left:20px;margin:26px 0}
 
   /* ROOMS */
-  .rooms{background:#fff}
-  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-  .room{border:1px solid var(--line);background:var(--cream);transition:.3s}
-  .room:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(90,26,43,.12)}
-  .room .ph{aspect-ratio:4/3}
-  .r1{background-image:url("images/room-1.jpg"),linear-gradient(135deg,#d8b4a6,#8a3348)}
-  .r2{background-image:url("images/room-2.jpg"),linear-gradient(135deg,#c9a96a,#5a1a2b)}
-  .r3{background-image:url("images/room-3.jpg"),linear-gradient(135deg,#8a3348,#2a0a13)}
-  .room-body{padding:26px}
-  .room h3{font-size:1.6rem;color:var(--wine)}
-  .room .meta{font-size:.85rem;color:var(--muted);margin:6px 0 16px}
-  .room ul{list-style:none;font-size:.9rem;margin-bottom:22px}
-  .room li{padding:5px 0;border-bottom:1px dashed var(--line)}
-  .room li::before{content:"✦ ";color:var(--gold)}
-  .room-foot{display:flex;justify-content:space-between;align-items:center}
-  .price{font-family:var(--serif);font-size:1.5rem;color:var(--wine);font-weight:600}
-  .price small{font-family:var(--sans);font-size:.75rem;color:var(--muted);font-weight:300}
-  .btn-wine{background:var(--wine);color:#fff;padding:10px 20px;font-size:.82rem}
-  .btn-wine:hover{background:var(--wine-deep)}
+  .rooms{background:var(--paper)}
+  .room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .rcard{border:1px solid var(--line);background:var(--cream);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+  .rcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .rmedia{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#8a3348,#2a0a13);cursor:zoom-in}
+  .rmedia img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+  .rcard:hover .rmedia img{transform:scale(1.05)}
+  .rtag{position:absolute;left:14px;top:14px;background:rgba(34,8,15,.82);color:var(--gold);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:6px 12px;border-radius:999px}
+  .rbody{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .rbody h3{font-size:1.65rem;color:var(--wine)}
+  .rmeta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted);margin:6px 0 12px}
+  .rmeta span{display:flex;align-items:center;gap:5px}
+  .rmeta svg{width:15px;height:15px;color:var(--gold)}
+  .rdesc{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .chip{font-size:.75rem;border:1px solid var(--line);background:#fff;padding:4px 10px;border-radius:999px}
+  .rfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-top:16px;border-top:1px dashed var(--line)}
+  .plabel{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .pval{font-family:var(--serif);font-size:1.6rem;color:var(--wine);font-weight:700;line-height:1.1}
+  .palt{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+  .palt b{color:var(--ink);font-weight:600}
+
+  /* HOW */
+  .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .how{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+  .how .ic{width:52px;height:52px;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center;margin-bottom:16px}
+  .how .ic svg{width:24px;height:24px}
+  .how h3{font-size:1.7rem;color:var(--wine);margin-bottom:8px}
+  .how > p{color:var(--muted)}
+  .how ul{list-style:none;margin-top:16px}
+  .how li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
+  .how li svg{color:var(--gold);margin-top:3px}
+  .how b{font-weight:600;color:var(--ink)}
+
+  /* PRICE TABLE */
+  .ptable-wrap{margin-top:56px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .ptable-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;background:var(--wine);color:#fff;flex-wrap:wrap}
+  .ptable-head h3{font-size:1.6rem}
+  .ptable-head p{font-size:.85rem;color:#e6d3cb;display:flex;gap:6px;align-items:center}
+  .ptable-head svg{color:var(--gold)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:16px 26px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+  th{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--cream)}
+  td.num,th.num{text-align:right}
+  td .rn{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--wine)}
+  td .rs{display:block;font-size:.78rem;color:var(--muted)}
+  td .gp{color:var(--wine);font-weight:600}
+  .pbtn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--wine);border:1px solid var(--line);padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .pbtn:hover{border-color:var(--wine);background:var(--wine);color:#fff}
+  .pfoot{display:flex;gap:10px;padding:18px 26px;font-size:.82rem;color:var(--muted);background:var(--cream)}
+  .pfoot svg{color:var(--gold);margin-top:2px}
 
   /* AMENITIES */
-  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .amen{background:var(--cream);padding:34px 26px;text-align:center}
-  .amen .ic{font-size:1.9rem;margin-bottom:12px}
-  .amen h4{font-weight:500;font-size:1rem;color:var(--wine);margin-bottom:4px}
-  .amen p{font-size:.85rem;color:var(--muted)}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .amen{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px 22px;transition:.3s}
+  .amen:hover{border-color:var(--gold);transform:translateY(-3px)}
+  .amen .ic{width:46px;height:46px;border-radius:12px;background:var(--cream);color:var(--wine);display:grid;place-items:center;margin-bottom:14px}
+  .amen .ic svg{width:22px;height:22px}
+  .amen h4{font-weight:600;font-size:.98rem;color:var(--wine);margin-bottom:2px}
+  .amen p{font-size:.84rem;color:var(--muted)}
 
   /* POLICY */
   .policy{background:var(--wine-deep);color:#efdfd8}
-  .policy .sec-head h2{color:#fff}
-  .policy .sec-head p{color:#cdb5ad}
-  .pol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-  .pol{border:1px solid rgba(201,169,106,.3);padding:28px;text-align:center}
-  .pol b{display:block;font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:600}
+  .policy .head h2{color:#fff}
+  .policy .head p{color:#cdb5ad}
+  .pol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .pol{border:1px solid rgba(201,169,106,.3);padding:28px;text-align:center;border-radius:var(--r)}
+  .pol b{display:block;font-family:var(--serif);font-size:2.1rem;color:var(--gold);font-weight:600}
   .pol span{font-size:.88rem}
 
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto}
+  .faq details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+  .faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:500;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--gold);transition:.3s;line-height:1}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 24px 20px;color:var(--muted);font-size:.92rem}
+
   /* CONTACT */
+  .contact{background:var(--paper)}
   .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
-  .info-list{list-style:none;margin:24px 0 32px}
-  .info-list li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-  .info-list .ic{width:42px;height:42px;flex:none;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center}
-  .info-list small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
-  .map{width:100%;height:280px;border:0;filter:sepia(.25) saturate(.9)}
-  form{background:#fff;border:1px solid var(--line);padding:36px}
-  form h3{font-size:1.8rem;color:var(--wine);margin-bottom:6px}
-  form > p{color:var(--muted);font-size:.9rem;margin-bottom:22px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{display:block;font-size:.8rem;font-weight:500;margin-bottom:6px;color:var(--ink)}
-  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:var(--cream);font-family:var(--sans);font-size:.92rem;margin-bottom:16px;border-radius:2px;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  .contact h2{font-size:2.5rem;color:var(--wine);margin-top:10px}
+  .info-list{list-style:none;margin:22px 0 28px}
+  .info-list li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+  .info-list .ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center}
+  .info-list small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .info-list a:hover{color:var(--wine)}
+  .map{width:100%;height:280px;border:0;border-radius:var(--r);filter:sepia(.2) saturate(.9)}
+  .bform{background:var(--cream);border:1px solid var(--line);padding:34px;border-radius:var(--r)}
+  .bform h3{font-size:1.9rem;color:var(--wine);margin-bottom:4px}
+  .bform > p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .bform .modes{background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .bform label{display:block;font-size:.78rem;font-weight:600;margin-bottom:6px}
+  .bform input,.bform select,.bform textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font-family:var(--sans);font-size:.92rem;margin-bottom:14px;border-radius:8px;color:var(--ink)}
+  .bform input:focus,.bform select:focus,.bform textarea:focus{outline:none;border-color:var(--gold)}
+  .estimate{display:none;background:#fff;border:1px dashed var(--gold);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.88rem}
+  .estimate.on{display:block}
+  .estimate b{font-family:var(--serif);font-size:1.4rem;color:var(--wine)}
   .form-btns{display:flex;gap:10px;flex-wrap:wrap}
-  .form-btns .btn{flex:1;text-align:center}
-  .note{font-size:.8rem;color:var(--muted);margin-top:12px;min-height:1.2em}
+  .form-btns .btn{flex:1}
+  .note{font-size:.82rem;color:var(--wine);margin-top:12px;min-height:1.2em}
 
-  footer{background:#22080f;color:#bfa79f;padding:48px 0 28px;font-size:.88rem}
-  .foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
-  .socials{display:flex;gap:18px}
-  .socials a:hover{color:var(--gold)}
-  .copy{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem}
+  footer{background:var(--wine-ink);color:#bfa79f;padding:56px 0 28px;font-size:.88rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  footer h4{color:#fff;font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  footer ul{list-style:none}
+  footer li{padding:4px 0}
+  footer a:hover{color:var(--gold)}
+  .copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.78rem}
 
-  .float-call{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;flex-direction:column;gap:10px}
-  .float-call a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.3rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .fc-phone{background:var(--wine)} .fc-mess{background:#0a7cff} .fc-zalo{background:#0068ff;font-size:.75rem!important;font-weight:600}
+  /* FLOATING */
+  .fabs{position:fixed;right:18px;bottom:22px;z-index:60;display:flex;flex-direction:column;gap:10px}
+  .fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:.25s}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:24px;height:24px}
+  .fab-zalo{background:#0068ff} .fab-mess{background:linear-gradient(135deg,#00b2ff,#a033ff)} .fab-tel{background:var(--wine);animation:ring 2.4s infinite}
+  @keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(90,26,43,.5)}50%{box-shadow:0 0 0 12px rgba(90,26,43,0)}}
+
+  /* MOBILE BAR */
+  .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.98);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.08);gap:10px;align-items:center;transform:translateY(110%);transition:.35s}
+  .mbar.on{transform:none}
+  .mbar-t{flex:1;font-size:.78rem;color:var(--muted);line-height:1.3}
+  .mbar-t b{display:block;color:var(--wine);font-size:.95rem}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:90;background:rgba(15,3,7,.92);display:none;place-items:center;padding:24px}
+  .lb.on{display:grid}
+  .lb img{max-height:84vh;border-radius:8px}
+  .lb p{color:#e6d3cb;text-align:center;margin-top:12px;font-family:var(--serif);font-size:1.3rem}
+  .lb-x{position:absolute;top:18px;right:22px;color:#fff;font-size:1.8rem}
 
   .reveal{opacity:0;transform:translateY(24px);transition:.8s ease}
   .reveal.in{opacity:1;transform:none}
 
-  @media (max-width:900px){
-    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
-    .room-grid{grid-template-columns:1fr 1fr}
-    .amen-grid,.pol-grid{grid-template-columns:1fr 1fr}
-    .menu{position:fixed;top:76px;left:0;right:0;background:var(--wine-deep);flex-direction:column;padding:24px;gap:18px;display:none}
-    .menu.open{display:flex}
+  @media (max-width:1020px){
+    .bgrid.day,.bgrid.hour{grid-template-columns:1fr 1fr}
+    .bgrid .btn{grid-column:1/-1}
+    .menu,.nav-tel{display:none}
     .burger{display:block}
   }
-  @media (max-width:560px){
-    section{padding:70px 0}
+  @media (max-width:900px){
+    .about-grid,.contact-grid,.how-grid{grid-template-columns:1fr;gap:36px}
+    .room-grid{grid-template-columns:1fr 1fr}
+    .amen-grid,.pol-grid,.strip-in{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .about-img .tag{left:14px}
+  }
+  @media (max-width:640px){
+    section{padding:68px 0}
     .room-grid,.row{grid-template-columns:1fr}
-    .amen-grid{grid-template-columns:1fr 1fr}
+    .hero{padding-top:100px}
+    .dots{display:none}
+    .bookbar{padding:12px}
+    .modes button{padding:8px 13px;font-size:.8rem}
+    .bnote{display:none}
+    .foot-grid{grid-template-columns:1fr}
+    .mbar{display:flex}
+    .fabs{bottom:88px}
+    th,td{padding:13px 14px}
+    .hide-sm{display:none}
+    .bform{padding:24px 18px}
   }
 </style>
 </head>
 <body>
 
-<nav id="nav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.2 2.2z"/></symbol>
+  <symbol id="i-mess" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5C6.5 2.5 2.2 6.6 2.2 11.9c0 2.9 1.3 5.5 3.5 7.2v3.4l3.2-1.8c.9.2 1.8.4 2.8.4 5.5 0 9.8-4.1 9.8-9.4S17.5 2.5 12 2.5zm1 12.4-2.5-2.7-4.8 2.7 5.3-5.6 2.6 2.7 4.7-2.7-5.3 5.6z"/></symbol>
+  <symbol id="i-zalo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4.8 3.6h14.4a1.8 1.8 0 0 1 1.8 1.8v8.8a1.8 1.8 0 0 1-1.8 1.8h-7.1l-4.5 3.3v-3.3H4.8A1.8 1.8 0 0 1 3 14.2V5.4a1.8 1.8 0 0 1 1.8-1.8z"/><text x="12" y="12.4" text-anchor="middle" fill="currentColor" font-family="Arial,sans-serif" font-size="7.2" font-weight="700">Zalo</text></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18v-2a6 6 0 0 1 12 0v2M12 7V5M3 21h18"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="13.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-van" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16V6h12l5 4h3v6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+  <symbol id="i-nosmoke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8M7 13h7M17 13h1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
   <div class="wrap nav-in">
     <a href="#top" class="logo">L'amant<span>HOTEL</span></a>
-    <div class="menu" id="menu">
+    <nav class="menu" aria-label="Điều hướng chính">
       <a href="#about">Giới thiệu</a>
       <a href="#rooms">Phòng</a>
-      <a href="#amenities">Tiện nghi</a>
+      <a href="#how">Nghỉ giờ / ngày</a>
+      <a href="#prices">Bảng giá</a>
+      <a href="#faq">Hỏi đáp</a>
       <a href="#contact">Liên hệ</a>
-      <a href="#booking" class="btn btn-gold">Đặt phòng</a>
-    </div>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="eyebrow">Hưng Phú · Cái Răng · Cần Thơ</div>
-    <h1>L'amant Hotel</h1>
-    <p>Không gian riêng tư, ấm cúng dành cho người lớn giữa lòng Tây Đô. Phòng sạch, máy lạnh, WiFi miễn phí và lễ tân phục vụ suốt 24 giờ.</p>
-    <div class="actions">
-      <a href="#booking" class="btn btn-gold">Đặt phòng ngay</a>
-      <a href="#rooms" class="btn btn-ghost">Xem phòng</a>
-    </div>
-    <div class="badges">
-      <div><b>24/7</b>Lễ tân</div>
-      <div><b>Free</b>WiFi tốc độ cao</div>
-      <div><b>18+</b>Không gian riêng tư</div>
+    </nav>
+    <div class="nav-r">
+      <a href="#" class="nav-tel js-tel"><svg><use href="#i-phone"/></svg><span class="js-phone-text"></span></a>
+      <a href="#booking" class="btn btn-gold btn-sm">Đặt phòng</a>
+      <button class="burger" id="burger" aria-label="Mở menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
+<div class="drawer" id="drawer">
+  <div class="drawer-veil" data-close></div>
+  <nav class="drawer-panel" aria-label="Menu">
+    <button class="drawer-x" data-close aria-label="Đóng menu">✕</button>
+    <a class="d-link" href="#about">Giới thiệu<span>→</span></a>
+    <a class="d-link" href="#rooms">Phòng<span>→</span></a>
+    <a class="d-link" href="#how">Nghỉ theo giờ / theo ngày<span>→</span></a>
+    <a class="d-link" href="#prices">Bảng giá<span>→</span></a>
+    <a class="d-link" href="#faq">Câu hỏi thường gặp<span>→</span></a>
+    <a class="d-link" href="#contact">Liên hệ<span>→</span></a>
+    <a href="#booking" class="btn btn-gold">Đặt phòng</a>
+    <a href="#" class="btn btn-ghost js-tel" style="margin-top:10px"><svg><use href="#i-phone"/></svg><span class="js-phone-text"></span></a>
+  </nav>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg">
+    <img src="images/hero.jpg" alt="L'amant Hotel Cần Thơ" class="on">
+    <img src="images/room-1.jpg" alt="" loading="lazy">
+    <img src="images/room-2.jpg" alt="" loading="lazy">
+    <img src="images/room-3.jpg" alt="" loading="lazy">
+  </div>
+  <div class="dots" id="heroDots"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow">Hưng Phú · Cái Răng · Cần Thơ</div>
+    <h1>L'amant Hotel</h1>
+    <p class="hero-sub">Không gian riêng tư, ấm cúng dành cho người lớn giữa lòng Tây Đô. Nghỉ theo giờ hoặc qua đêm, lễ tân phục vụ suốt 24 giờ.</p>
+
+    <div class="bookbar" id="bookbar">
+      <div class="modes" role="tablist" aria-label="Kiểu đặt phòng">
+        <button type="button" role="tab" data-mode="day" aria-selected="true"><svg><use href="#i-cal"/></svg>Nghỉ theo ngày</button>
+        <button type="button" role="tab" data-mode="hour" aria-selected="false"><svg><use href="#i-clock"/></svg>Nghỉ theo giờ</button>
+      </div>
+      <div class="bgrid day" data-pane="day">
+        <div class="f"><label for="bRoom">Hạng phòng</label><select id="bRoom" class="js-room-select"></select></div>
+        <div class="f"><label for="bIn">Nhận phòng</label><input type="date" id="bIn"></div>
+        <div class="f"><label for="bOut">Trả phòng</label><input type="date" id="bOut"></div>
+        <div class="f"><span class="lb">Số khách</span>
+          <div class="stepper"><button type="button" data-step="guests" data-d="-1" aria-label="Giảm">−</button><b id="bGuests">2 khách</b><button type="button" data-step="guests" data-d="1" aria-label="Tăng">+</button></div></div>
+        <button type="button" class="btn btn-wine js-go">Đặt phòng</button>
+      </div>
+      <div class="bgrid hour" data-pane="hour" hidden>
+        <div class="f"><label for="hRoom">Hạng phòng</label><select id="hRoom" class="js-room-select"></select></div>
+        <div class="f"><label for="hDate">Ngày nghỉ</label><input type="date" id="hDate"></div>
+        <div class="f"><label for="hTime">Giờ nhận</label><input type="time" id="hTime" step="900"></div>
+        <div class="f"><span class="lb">Số giờ</span>
+          <div class="stepper"><button type="button" data-step="hours" data-d="-1" aria-label="Giảm">−</button><b id="hHours">2 giờ</b><button type="button" data-step="hours" data-d="1" aria-label="Tăng">+</button></div></div>
+        <button type="button" class="btn btn-wine js-go">Đặt phòng</button>
+      </div>
+      <div class="bnote" id="bNote"></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-in">
+    <div><b>24/7</b>Lễ tân hỗ trợ mọi lúc</div>
+    <div><b>2h</b>Nghỉ theo giờ linh hoạt</div>
+    <div><b>Free</b>WiFi tốc độ cao</div>
+    <div><b>18+</b>Không gian riêng tư</div>
+  </div>
+</div>
+
 <section class="about" id="about">
   <div class="wrap about-grid">
-    <div class="ph about-img reveal" data-label=""></div>
+    <div class="about-img reveal">
+      <img src="images/about.jpg" alt="Không gian L'amant Hotel" loading="lazy">
+      <div class="tag"><b>3</b>hạng phòng theo chủ đề</div>
+    </div>
     <div class="reveal">
       <div class="eyebrow">Về chúng tôi</div>
       <h2>Nơi dừng chân riêng tư ở Cần Thơ</h2>
       <p>L'amant Hotel nằm tại khu dân cư Hưng Phú, quận Cái Răng, thuận tiện đi trung tâm Ninh Kiều, bến Ninh Kiều và chợ nổi Cái Răng.</p>
       <p>Mỗi phòng có máy lạnh, phòng tắm riêng, TV, bàn làm việc và đồ dùng vệ sinh miễn phí. Khách sạn có thang máy, chỗ đậu xe và dịch vụ đưa đón (có phí).</p>
       <div class="quote">"L'amant" nghĩa là người thương. Một góc nhỏ để bạn nghỉ ngơi và được là chính mình.</div>
-      <a href="#booking" class="btn btn-wine">Liên hệ đặt phòng</a>
+      <a href="#rooms" class="btn btn-line">Xem các hạng phòng</a>
     </div>
   </div>
 </section>
 
 <section class="rooms" id="rooms">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="head reveal">
       <div class="eyebrow">Hạng phòng</div>
-      <h2>Chọn phòng cho bạn</h2>
+      <h2>Mỗi căn phòng, một câu chuyện</h2>
       <p>Tất cả phòng đều không hút thuốc, có máy lạnh, WiFi miễn phí và phòng tắm riêng.</p>
     </div>
-    <div class="room-grid">
-      <!-- Sửa tên phòng, mô tả và giá cho đúng thực tế -->
-      <article class="room reveal">
-        <div class="ph r1"></div>
-        <div class="room-body">
-          <h3>Trung Hoa</h3>
-          <div class="meta">Tông đỏ trầm · gỗ tối · 2 khách</div>
-          <ul><li>Bồn tắm nằm đỏ chân vàng</li><li>Bàn trang điểm, gương đèn tròn</li><li>Máy lạnh, TV, WiFi miễn phí</li></ul>
-          <div class="room-foot">
-            <div class="price" data-price="trunghoa">Liên hệ <small>/ đêm</small></div>
-            <a href="#booking" class="btn btn-wine" data-room="Trung Hoa">Đặt</a>
-          </div>
-        </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Cách đặt phòng</div>
+      <h2>Theo ngày hay theo giờ, tùy bạn</h2>
+      <p>Hai cách nghỉ, hai cách tính giá. Chọn gói phù hợp, lễ tân sẽ gọi xác nhận trong ít phút.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how reveal">
+        <div class="ic"><svg><use href="#i-cal"/></svg></div>
+        <h3>Nghỉ qua đêm</h3>
+        <p>Nhận phòng từ <b class="gold js-checkin"></b>, trả phòng trước <b class="gold js-checkout"></b> hôm sau. Giá tính theo số đêm.</p>
+        <ul id="dayRules"></ul>
+        <a href="#booking" class="btn btn-line btn-sm" style="margin-top:18px" data-set-mode="day">Đặt qua đêm</a>
       </article>
-      <article class="room reveal">
-        <div class="ph r2"></div>
-        <div class="room-body">
-          <h3>Indochine</h3>
-          <div class="meta">Tông xanh ngọc · nhiệt đới · 2 khách</div>
-          <ul><li>Tường xanh lá, tranh hoa lá Đông Dương</li><li>Bồn tắm nằm trong phòng</li><li>Máy lạnh, TV, WiFi miễn phí</li></ul>
-          <div class="room-foot">
-            <div class="price" data-price="indochine">Liên hệ <small>/ đêm</small></div>
-            <a href="#booking" class="btn btn-wine" data-room="Indochine">Đặt</a>
-          </div>
-        </div>
+      <article class="how reveal">
+        <div class="ic"><svg><use href="#i-clock"/></svg></div>
+        <h3>Nghỉ theo giờ</h3>
+        <p>Gói <b class="gold">2 giờ đầu</b> tính giá cố định theo hạng phòng, từ giờ thứ 3 cộng thêm theo từng giờ.</p>
+        <ul id="hourRules"></ul>
+        <a href="#booking" class="btn btn-line btn-sm" style="margin-top:18px" data-set-mode="hour">Đặt theo giờ</a>
       </article>
-      <article class="room reveal">
-        <div class="ph r3"></div>
-        <div class="room-body">
-          <h3>President</h3>
-          <div class="meta">Tông vàng be · phòng rộng nhất · 2 khách</div>
-          <ul><li>Giường lớn, đèn hắt ấm</li><li>Bồn tắm nằm chân vàng</li><li>Trang trí theo yêu cầu</li></ul>
-          <div class="room-foot">
-            <div class="price" data-price="president">Liên hệ <small>/ đêm</small></div>
-            <a href="#booking" class="btn btn-wine" data-room="President">Đặt</a>
-          </div>
-        </div>
-      </article>
+    </div>
+
+    <div class="ptable-wrap reveal" id="prices">
+      <div class="ptable-head">
+        <h3>Bảng giá hạng phòng</h3>
+        <p><svg><use href="#i-pin"/></svg>K30 Đường số 26, KDC Hưng Phú, Cái Răng</p>
+      </div>
+      <table>
+        <thead><tr>
+          <th>Hạng phòng</th>
+          <th class="num">2 giờ đầu</th>
+          <th class="num hide-sm">Mỗi giờ thêm</th>
+          <th class="num">Qua đêm</th>
+          <th class="num hide-sm"><span class="sr">Đặt</span></th>
+        </tr></thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+      <div class="pfoot"><svg><use href="#i-info"/></svg><span id="priceFoot"></span></div>
     </div>
   </div>
 </section>
 
-<section id="amenities">
+<section id="amenities" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="head reveal">
       <div class="eyebrow">Tiện nghi</div>
       <h2>Mọi thứ bạn cần</h2>
     </div>
-    <div class="amen-grid reveal">
-      <div class="amen"><div class="ic">📶</div><h4>WiFi miễn phí</h4><p>Toàn khách sạn</p></div>
-      <div class="amen"><div class="ic">❄️</div><h4>Máy lạnh</h4><p>Tất cả các phòng</p></div>
-      <div class="amen"><div class="ic">🛎️</div><h4>Lễ tân 24/7</h4><p>Hỗ trợ mọi lúc</p></div>
-      <div class="amen"><div class="ic">🛗</div><h4>Thang máy</h4><p>Lên phòng dễ dàng</p></div>
-      <div class="amen"><div class="ic">🅿️</div><h4>Chỗ đậu xe</h4><p>Xe máy và ô tô</p></div>
-      <div class="amen"><div class="ic">🚐</div><h4>Đưa đón</h4><p>Có phí, đặt trước</p></div>
-      <div class="amen"><div class="ic">🚭</div><h4>Không hút thuốc</h4><p>Phòng sạch, thoáng</p></div>
-      <div class="amen"><div class="ic">💳</div><h4>Thanh toán thẻ</h4><p>Tiền mặt và thẻ</p></div>
+    <div class="amen-grid">
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-wifi"/></svg></div><h4>WiFi miễn phí</h4><p>Toàn khách sạn</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-snow"/></svg></div><h4>Máy lạnh</h4><p>Tất cả các phòng</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-bell"/></svg></div><h4>Lễ tân 24/7</h4><p>Hỗ trợ mọi lúc</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-lift"/></svg></div><h4>Thang máy</h4><p>Lên phòng dễ dàng</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-car"/></svg></div><h4>Chỗ đậu xe</h4><p>Xe máy và ô tô</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-van"/></svg></div><h4>Đưa đón</h4><p>Có phí, đặt trước</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-nosmoke"/></svg></div><h4>Không hút thuốc</h4><p>Phòng sạch, thoáng</p></div>
+      <div class="amen reveal"><div class="ic"><svg><use href="#i-card"/></svg></div><h4>Thanh toán thẻ</h4><p>Tiền mặt và thẻ</p></div>
     </div>
   </div>
 </section>
 
 <section class="policy">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="head reveal">
       <div class="eyebrow">Thông tin lưu trú</div>
       <h2>Chính sách</h2>
       <p>Vui lòng mang theo CCCD hoặc hộ chiếu khi nhận phòng.</p>
     </div>
     <div class="pol-grid reveal">
-      <div class="pol"><b>14:00</b><span>Nhận phòng (đến 22:00)</span></div>
-      <div class="pol"><b>11:00</b><span>Trả phòng</span></div>
+      <div class="pol"><b class="js-checkin"></b><span>Nhận phòng qua đêm</span></div>
+      <div class="pol"><b class="js-checkout"></b><span>Trả phòng</span></div>
       <div class="pol"><b>18+</b><span>Chỉ dành cho người lớn</span></div>
       <div class="pol"><b>✕</b><span>Không nhận thú cưng</span></div>
     </div>
   </div>
 </section>
 
-<section id="contact">
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Hỏi đáp</div>
+      <h2>Câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
   <div class="wrap contact-grid">
     <div class="reveal">
       <div class="eyebrow">Liên hệ</div>
-      <h2 style="font-size:2.5rem;color:var(--wine);margin-top:10px">Ghé thăm chúng tôi</h2>
+      <h2>Ghé thăm chúng tôi</h2>
       <ul class="info-list">
-        <li><div class="ic">📍</div><div><small>Địa chỉ</small>K30 Đường số 26, KDC Hưng Phú, Q. Cái Răng, TP. Cần Thơ</div></li>
-        <li><div class="ic">📞</div><div><small>Hotline</small><a href="#" class="js-phone-link"><span class="js-phone">0xxx xxx xxx</span></a></div></li>
-        <li><div class="ic">💬</div><div><small>Fanpage</small><a href="https://www.facebook.com/lamanthotelcantho" target="_blank" rel="noopener">facebook.com/lamanthotelcantho</a></div></li>
+        <li><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>Địa chỉ</small>K30 Đường số 26, KDC Hưng Phú, Q. Cái Răng, TP. Cần Thơ</div></li>
+        <li><div class="ic"><svg><use href="#i-phone"/></svg></div><div><small>Hotline 24/7</small><a href="#" class="js-tel"><span class="js-phone-text"></span></a></div></li>
+        <li><div class="ic"><svg><use href="#i-mess"/></svg></div><div><small>Fanpage</small><a href="#" class="js-fb" target="_blank" rel="noopener">facebook.com/lamanthotelcantho</a></div></li>
       </ul>
       <iframe class="map" loading="lazy" title="Bản đồ L'amant Hotel"
         src="https://maps.google.com/maps?q=10.0106983015716,105.790891053128&z=16&output=embed"></iframe>
     </div>
 
-    <form id="booking" class="reveal" onsubmit="return false">
-      <h3>Đặt phòng</h3>
-      <p>Điền thông tin, chúng tôi sẽ xác nhận qua điện thoại hoặc Messenger.</p>
-      <div class="row">
-        <div><label for="name">Họ tên</label><input id="name" required placeholder="Nguyễn Văn A"></div>
-        <div><label for="phone">Số điện thoại</label><input id="phone" type="tel" required placeholder="09xx xxx xxx"></div>
+    <form id="booking" class="bform reveal" onsubmit="return false" novalidate>
+      <h3>Gửi yêu cầu đặt phòng</h3>
+      <p>Điền thông tin, lễ tân sẽ xác nhận qua điện thoại, Zalo hoặc Messenger.</p>
+      <div class="modes" role="tablist" aria-label="Kiểu đặt phòng">
+        <button type="button" role="tab" data-mode="day" aria-selected="true"><svg><use href="#i-cal"/></svg>Qua đêm</button>
+        <button type="button" role="tab" data-mode="hour" aria-selected="false"><svg><use href="#i-clock"/></svg>Theo giờ</button>
       </div>
       <div class="row">
-        <div><label for="in">Ngày nhận</label><input id="in" type="date" required></div>
-        <div><label for="out">Ngày trả</label><input id="out" type="date" required></div>
+        <div><label for="name">Họ tên</label><input id="name" required placeholder="Nguyễn Văn A" autocomplete="name"></div>
+        <div><label for="phone">Số điện thoại</label><input id="phone" type="tel" required placeholder="09xx xxx xxx" autocomplete="tel"></div>
       </div>
-      <div class="row">
-        <div><label for="room">Hạng phòng</label>
-          <select id="room"><option>Trung Hoa</option><option>Indochine</option><option>President</option></select></div>
-        <div><label for="qty">Số phòng</label><input id="qty" type="number" min="1" value="1"></div>
+      <label for="room">Hạng phòng</label>
+      <select id="room" class="js-room-select"></select>
+      <div class="row" data-pane="day">
+        <div><label for="in">Ngày nhận</label><input id="in" type="date"></div>
+        <div><label for="out">Ngày trả</label><input id="out" type="date"></div>
       </div>
+      <div class="row" data-pane="hour" hidden>
+        <div><label for="fDate">Ngày nghỉ</label><input id="fDate" type="date"></div>
+        <div class="row" style="gap:10px">
+          <div><label for="fTime">Giờ nhận</label><input id="fTime" type="time" step="900"></div>
+          <div><label for="fHours">Số giờ</label><input id="fHours" type="number" min="2" max="12" value="2"></div>
+        </div>
+      </div>
+      <div class="estimate" id="estimate"></div>
       <label for="msg">Ghi chú</label>
       <textarea id="msg" rows="3" placeholder="Giờ đến dự kiến, yêu cầu trang trí, đưa đón..."></textarea>
       <div class="form-btns">
-        <button class="btn btn-wine" id="sendMess" type="button">Gửi qua Messenger</button>
-        <button class="btn btn-gold" id="sendZalo" type="button">Gửi qua Zalo</button>
+        <button class="btn btn-wine" id="sendZalo" type="button"><svg><use href="#i-zalo"/></svg>Gửi qua Zalo</button>
+        <button class="btn btn-gold" id="sendMess" type="button"><svg><use href="#i-mess"/></svg>Gửi qua Messenger</button>
       </div>
-      <div class="note" id="note"></div>
+      <div class="note" id="note" aria-live="polite"></div>
     </form>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <div class="foot-in">
-      <a href="#top" class="logo">L'amant<span>HOTEL</span></a>
-      <div class="socials">
-        <a href="https://www.facebook.com/lamanthotelcantho" target="_blank" rel="noopener">Facebook</a>
-        <a href="#" class="js-zalo-link" target="_blank" rel="noopener">Zalo</a>
-        <a href="#" class="js-phone-link">Gọi ngay</a>
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">L'amant<span>HOTEL</span></a>
+        <p style="margin-top:14px;max-width:36ch">Khách sạn dành cho người lớn tại Hưng Phú, Cái Răng, Cần Thơ. Nghỉ theo giờ hoặc qua đêm, lễ tân 24/7.</p>
+      </div>
+      <div>
+        <h4>Khám phá</h4>
+        <ul><li><a href="#about">Giới thiệu</a></li><li><a href="#rooms">Hạng phòng</a></li><li><a href="#prices">Bảng giá</a></li><li><a href="#faq">Câu hỏi thường gặp</a></li></ul>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <ul><li><a href="#" class="js-tel"><span class="js-phone-text"></span></a></li><li><a href="#" class="js-zalo" target="_blank" rel="noopener">Nhắn Zalo</a></li><li><a href="#" class="js-fb" target="_blank" rel="noopener">Facebook</a></li><li>K30 Đường số 26, Hưng Phú</li></ul>
       </div>
     </div>
-    <div class="copy">© <span id="yr"></span> L'amant Hotel Cần Thơ · K30 Đường số 26, Hưng Phú, Cái Răng</div>
+    <div class="copy"><span>© <span id="yr"></span> L'amant Hotel Cần Thơ</span><span>Không gian riêng tư giữa lòng Tây Đô</span></div>
   </div>
 </footer>
 
-<div class="float-call">
-  <a href="#" class="fc-zalo js-zalo-link" target="_blank" rel="noopener" title="Zalo">Zalo</a>
-  <a href="https://m.me/lamanthotelcantho" class="fc-mess" target="_blank" rel="noopener" title="Messenger">💬</a>
-  <a href="#" class="fc-phone js-phone-link" title="Gọi điện">📞</a>
+<div class="fabs" aria-label="Liên hệ nhanh">
+  <a href="#" class="fab fab-zalo js-zalo" target="_blank" rel="noopener" title="Nhắn Zalo" aria-label="Zalo"><svg><use href="#i-zalo"/></svg></a>
+  <a href="#" class="fab fab-mess js-mess" target="_blank" rel="noopener" title="Nhắn Messenger" aria-label="Messenger"><svg><use href="#i-mess"/></svg></a>
+  <a href="#" class="fab fab-tel js-tel" title="Gọi hotline" aria-label="Gọi điện"><svg><use href="#i-phone"/></svg></a>
+</div>
+
+<div class="mbar" id="mbar">
+  <div class="mbar-t"><b id="mbarTitle">Nghỉ theo giờ từ 2 tiếng</b><span id="mbarSub">Lễ tân xác nhận trong ít phút</span></div>
+  <a href="#booking" class="btn btn-wine btn-sm">Đặt phòng</a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Xem ảnh">
+  <button class="lb-x" aria-label="Đóng">✕</button>
+  <div><img src="" alt=""><p></p></div>
 </div>
 
 <script>
-  /* ====== SỬA THÔNG TIN Ở ĐÂY ====== */
-  const CONFIG = {
-    phone: "0xxxxxxxxx",          // số hotline, ví dụ "0901234567"
-    phoneDisplay: "0xxx xxx xxx", // cách hiển thị
-    messenger: "lamanthotelcantho",
-    prices: { trunghoa: "", indochine: "", president: "" } // ví dụ "350.000đ"; để trống = "Liên hệ"
-  };
-  /* ================================== */
+/* =================== SỬA THÔNG TIN Ở ĐÂY =================== */
+const CONFIG = {
+  phone: "0xxxxxxxxx",            // số hotline, ví dụ "0901234567"
+  phoneDisplay: "0xxx xxx xxx",   // cách hiển thị, ví dụ "0901 234 567"
+  zalo: "",                       // để trống = dùng số hotline
+  facebook: "lamanthotelcantho",
+  checkin: "14:00",
+  checkout: "11:00",
+  // Giá: để "" thì hiển thị "Liên hệ". Ghi số, ví dụ 350000
+  rooms: [
+    { id:"trunghoa", name:"Trung Hoa", tag:"Cổ điển", img:"images/room-1.jpg",
+      guests:2, bed:"Giường đôi", mood:"Tông đỏ trầm · gỗ tối",
+      desc:"Sắc đỏ trầm và gỗ tối gợi không khí Thượng Hải xưa, bồn tắm nằm chân vàng đặt ngay trong phòng.",
+      chips:["Bồn tắm nằm","Bàn trang điểm","Gương đèn tròn"],
+      day:"", hour2:"", hourNext:"" },
+    { id:"indochine", name:"Indochine", tag:"Nhiệt đới", img:"images/room-2.jpg",
+      guests:2, bed:"Giường đôi", mood:"Tông xanh ngọc · Đông Dương",
+      desc:"Tường xanh ngọc, tranh hoa lá Đông Dương và ánh đèn vàng ấm, mát mắt cho một buổi nghỉ thư thả.",
+      chips:["Bồn tắm nằm","Tranh Đông Dương","Smart TV"],
+      day:"", hour2:"", hourNext:"" },
+    { id:"president", name:"President", tag:"Rộng nhất", img:"images/room-3.jpg",
+      guests:2, bed:"Giường lớn", mood:"Tông vàng be · phòng rộng nhất",
+      desc:"Hạng phòng rộng nhất với giường lớn, đèn hắt ấm và bồn tắm chân vàng. Nhận trang trí theo yêu cầu.",
+      chips:["Bồn tắm chân vàng","Đèn hắt ấm","Trang trí theo yêu cầu"],
+      day:"", hour2:"", hourNext:"" }
+  ],
+  dayRules: [
+    "Mang theo CCCD hoặc hộ chiếu khi nhận phòng.",
+    "Có thể nhận phòng sớm hoặc trả muộn nếu còn phòng trống, vui lòng báo trước cho lễ tân."
+  ],
+  hourRules: [
+    "Gói tối thiểu 2 giờ, nhận phòng theo giờ cả ngày lẫn đêm.",
+    "Lễ tân sẽ báo giá chính xác khi xác nhận đặt phòng."
+  ],
+  priceNote: "Giá tham khảo, có thể thay đổi vào ngày lễ và theo tình trạng phòng. Vui lòng gọi hotline để xác nhận.",
+  faq: [
+    ["Có cần đặt phòng trước không?", "Không bắt buộc, nhưng nên đặt trước vào cuối tuần và ngày lễ để chắc chắn còn phòng đúng hạng bạn thích."],
+    ["Khi nhận phòng cần mang gì?", "Vui lòng mang theo CCCD hoặc hộ chiếu còn hạn. Khách sạn chỉ phục vụ khách từ 18 tuổi trở lên."],
+    ["Khách sạn có chỗ đậu xe không?", "Có chỗ đậu cho cả xe máy và ô tô."],
+    ["Có dịch vụ đưa đón không?", "Có, dịch vụ đưa đón có tính phí. Vui lòng báo lễ tân trước để sắp xếp."],
+    ["Có nhận trang trí phòng không?", "Có, hãy ghi yêu cầu trang trí (sinh nhật, kỷ niệm…) vào phần ghi chú khi đặt phòng để lễ tân chuẩn bị."]
+  ]
+};
+/* =========================================================== */
 
-  document.getElementById("yr").textContent = new Date().getFullYear();
-  document.querySelectorAll(".js-phone").forEach(e => e.textContent = CONFIG.phoneDisplay);
-  document.querySelectorAll(".js-phone-link").forEach(a => a.href = "tel:" + CONFIG.phone);
-  document.querySelectorAll(".js-zalo-link").forEach(a => a.href = "https://zalo.me/" + CONFIG.phone);
-  Object.entries(CONFIG.prices).forEach(([k, v]) => {
-    const el = document.querySelector(`[data-price="${k}"]`);
-    if (el && v) el.innerHTML = `${v} <small>/ đêm</small>`;
-  });
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = v => v === "" || v == null ? "" : Number(v).toLocaleString("vi-VN") + "đ";
+const priced = v => v !== "" && v != null;
+const zaloId = CONFIG.zalo || CONFIG.phone;
 
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
-  addEventListener("scroll", onScroll); onScroll();
+/* Liên hệ */
+$$(".js-phone-text").forEach(e => e.textContent = CONFIG.phoneDisplay);
+$$(".js-tel").forEach(a => a.href = "tel:" + CONFIG.phone);
+$$(".js-zalo").forEach(a => a.href = "https://zalo.me/" + zaloId);
+$$(".js-mess").forEach(a => a.href = "https://m.me/" + CONFIG.facebook);
+$$(".js-fb").forEach(a => a.href = "https://www.facebook.com/" + CONFIG.facebook);
+$$(".js-checkin").forEach(e => e.textContent = CONFIG.checkin);
+$$(".js-checkout").forEach(e => e.textContent = CONFIG.checkout);
+$("#yr").textContent = new Date().getFullYear();
 
-  const menu = document.getElementById("menu");
-  document.getElementById("burger").onclick = () => menu.classList.toggle("open");
-  menu.querySelectorAll("a").forEach(a => a.onclick = () => menu.classList.remove("open"));
+/* Thẻ phòng */
+const minOf = key => { const v = CONFIG.rooms.map(r => r[key]).filter(priced).map(Number); return v.length ? Math.min(...v) : null; };
+$("#roomGrid").innerHTML = CONFIG.rooms.map(r => `
+  <article class="rcard reveal">
+    <div class="rmedia" data-lb="${r.img}" data-cap="Phòng ${r.name}">
+      <img src="${r.img}" alt="Phòng ${r.name}" loading="lazy">
+      <span class="rtag">${r.tag}</span>
+    </div>
+    <div class="rbody">
+      <h3>Phòng ${r.name}</h3>
+      <div class="rmeta">
+        <span><svg><use href="#i-user"/></svg>${r.guests} khách</span>
+        <span><svg><use href="#i-bed"/></svg>${r.bed}</span>
+        <span><svg><use href="#i-bath"/></svg>Bồn tắm</span>
+      </div>
+      <p class="rdesc">${r.desc}</p>
+      <div class="chips">${r.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+      <div class="rfoot">
+        <div>
+          <span class="plabel">Qua đêm</span>
+          <span class="pval">${priced(r.day) ? money(r.day) : "Liên hệ"}</span>
+          <span class="palt">${priced(r.hour2) ? `Theo giờ <b>${money(r.hour2)}</b>/2 giờ${priced(r.hourNext) ? ` · thêm <b>${money(r.hourNext)}</b>/giờ` : ""}` : "Có nhận nghỉ theo giờ"}</span>
+        </div>
+        <a href="#booking" class="btn btn-wine btn-sm" data-pick="${r.id}">Đặt</a>
+      </div>
+    </div>
+  </article>`).join("");
 
-  // Chọn phòng từ thẻ phòng
-  document.querySelectorAll("[data-room]").forEach(b =>
-    b.addEventListener("click", () => document.getElementById("room").value = b.dataset.room));
+/* Bảng giá */
+$("#priceBody").innerHTML = CONFIG.rooms.map(r => `
+  <tr>
+    <td><span class="rn">${r.name}</span><span class="rs">${r.mood}</span></td>
+    <td class="num">${priced(r.hour2) ? `<span class="gp">${money(r.hour2)}</span>` : `<span class="mute">Liên hệ</span>`}</td>
+    <td class="num hide-sm">${priced(r.hourNext) ? money(r.hourNext) : `<span class="mute">—</span>`}</td>
+    <td class="num">${priced(r.day) ? `<span class="gp">${money(r.day)}</span>` : `<span class="mute">Liên hệ</span>`}</td>
+    <td class="num hide-sm"><a href="#booking" class="pbtn" data-pick="${r.id}">Đặt phòng <svg><use href="#i-arrow"/></svg></a></td>
+  </tr>`).join("");
+$("#priceFoot").textContent = CONFIG.priceNote;
 
-  // Ngày mặc định
-  const today = new Date(), tmr = new Date(Date.now() + 864e5);
-  const fmt = d => d.toISOString().slice(0, 10);
-  const inEl = document.getElementById("in"), outEl = document.getElementById("out");
-  inEl.min = fmt(today); inEl.value = fmt(today); outEl.value = fmt(tmr);
-  inEl.onchange = () => { outEl.min = inEl.value; if (outEl.value <= inEl.value) outEl.value = fmt(new Date(new Date(inEl.value).getTime() + 864e5)); };
+/* Quy định */
+const li = (t, ic) => `<li><svg><use href="#${ic}"/></svg><span>${t}</span></li>`;
+$("#dayRules").innerHTML = CONFIG.dayRules.map(t => li(t, "i-check")).join("");
+$("#hourRules").innerHTML = CONFIG.hourRules.map(t => li(t, "i-clock")).join("");
 
-  function buildMessage() {
-    const v = id => document.getElementById(id).value.trim();
-    if (!v("name") || !v("phone")) { note.textContent = "Vui lòng nhập họ tên và số điện thoại."; return null; }
-    return `Xin chào L'amant Hotel, tôi muốn đặt phòng:
-- Họ tên: ${v("name")}
-- SĐT: ${v("phone")}
-- Nhận phòng: ${v("in")}
-- Trả phòng: ${v("out")}
-- Hạng phòng: ${v("room")} x ${v("qty")}
-${v("msg") ? "- Ghi chú: " + v("msg") : ""}`.trim();
+/* FAQ */
+$("#faqList").innerHTML = CONFIG.faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* Dropdown phòng */
+$$(".js-room-select").forEach(s => s.innerHTML = CONFIG.rooms.map(r => `<option value="${r.id}">Phòng ${r.name}</option>`).join(""));
+const roomById = id => CONFIG.rooms.find(r => r.id === id);
+
+/* Thanh dưới cho điện thoại */
+const minH = minOf("hour2"), minD = minOf("day");
+if (minH) $("#mbarTitle").textContent = `Theo giờ từ ${money(minH)}`;
+else if (minD) $("#mbarTitle").textContent = `Qua đêm từ ${money(minD)}`;
+
+/* Ngày giờ */
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (s, n) => { const d = new Date(s + "T00:00"); d.setDate(d.getDate() + n); return ymd(d); };
+const vnDate = s => { if (!s) return ""; const d = new Date(s + "T00:00"); return `${["CN","T2","T3","T4","T5","T6","T7"][d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
+const nextQuarter = () => { const d = new Date(); d.setMinutes(Math.ceil((d.getMinutes() + 1) / 15) * 15, 0, 0); return d; };
+const addHours = (t, h) => { const [H, M] = t.split(":").map(Number); const m = (H * 60 + M + h * 60) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+
+const today = ymd(new Date());
+const nq = nextQuarter();
+const state = { mode: "day", room: CONFIG.rooms[0].id, in: today, out: addDays(today, 1), guests: 2,
+  hDate: ymd(nq), hTime: `${pad(nq.getHours())}:${pad(nq.getMinutes())}`, hours: 2 };
+
+function render() {
+  // chế độ
+  $$("[data-mode]").forEach(b => b.setAttribute("aria-selected", b.dataset.mode === state.mode));
+  $$("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== state.mode);
+  // giá trị
+  $$(".js-room-select").forEach(s => s.value = state.room);
+  $("#bIn").value = $("#in").value = state.in;
+  $("#bOut").value = $("#out").value = state.out;
+  $("#bIn").min = $("#in").min = today;
+  $("#bOut").min = $("#out").min = addDays(state.in, 1);
+  $("#hDate").value = $("#fDate").value = state.hDate;
+  $("#hDate").min = $("#fDate").min = today;
+  $("#hTime").value = $("#fTime").value = state.hTime;
+  $("#bGuests").textContent = state.guests + " khách";
+  $("#hHours").textContent = state.hours + " giờ";
+  $("#fHours").value = state.hours;
+  // ghi chú dưới thanh đặt phòng
+  const nights = Math.max(1, Math.round((new Date(state.out) - new Date(state.in)) / 864e5));
+  $("#bNote").innerHTML = state.mode === "day"
+    ? `<span><svg><use href="#i-cal"/></svg><b>${nights} đêm</b> · ${vnDate(state.in)} → ${vnDate(state.out)}</span>
+       <span><svg><use href="#i-clock"/></svg>Nhận từ <b>${CONFIG.checkin}</b> · trả trước <b>${CONFIG.checkout}</b></span>
+       <span><svg><use href="#i-check"/></svg>Lễ tân gọi xác nhận trong ít phút</span>`
+    : `<span><svg><use href="#i-clock"/></svg><b>${state.hours} giờ</b> · ${vnDate(state.hDate)} · ${state.hTime} → ${addHours(state.hTime, state.hours)}</span>
+       <span><svg><use href="#i-tag"/></svg>Gói 2 giờ đầu, sau đó tính theo giờ</span>
+       <span><svg><use href="#i-check"/></svg>Lễ tân gọi xác nhận trong ít phút</span>`;
+  // ước tính
+  const r = roomById(state.room), est = $("#estimate");
+  let total = null, txt = "";
+  if (state.mode === "day" && priced(r.day)) { total = r.day * nights; txt = `${nights} đêm × ${money(r.day)}`; }
+  if (state.mode === "hour" && priced(r.hour2)) {
+    const extra = Math.max(0, state.hours - 2);
+    if (extra === 0 || priced(r.hourNext)) { total = Number(r.hour2) + extra * (Number(r.hourNext) || 0); txt = `2 giờ đầu ${money(r.hour2)}${extra ? ` + ${extra} giờ × ${money(r.hourNext)}` : ""}`; }
   }
-  const note = document.getElementById("note");
-  async function send(url) {
-    const m = buildMessage(); if (!m) return;
-    try { await navigator.clipboard.writeText(m); note.textContent = "Đã sao chép nội dung đặt phòng. Hãy dán vào khung chat và gửi."; }
-    catch { note.textContent = "Hãy gửi nội dung đặt phòng trong khung chat."; }
-    window.open(url, "_blank");
-  }
-  document.getElementById("sendMess").onclick = () => send("https://m.me/" + CONFIG.messenger);
-  document.getElementById("sendZalo").onclick = () => send("https://zalo.me/" + CONFIG.phone);
+  est.classList.toggle("on", total != null);
+  if (total != null) est.innerHTML = `Tạm tính: <b>${money(total)}</b><br><span class="mute">${txt} · Lễ tân sẽ xác nhận giá cuối cùng</span>`;
+}
 
-  // Hiệu ứng hiện dần
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+/* Sự kiện */
+$$("[data-mode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.mode; render(); }));
+$$("[data-set-mode]").forEach(b => b.addEventListener("click", () => { state.mode = b.dataset.setMode; render(); }));
+$$(".js-room-select").forEach(s => s.addEventListener("change", () => { state.room = s.value; render(); }));
+$$("#bIn,#in").forEach(i => i.addEventListener("change", () => { if (!i.value) return; state.in = i.value; if (state.out <= state.in) state.out = addDays(state.in, 1); render(); }));
+$$("#bOut,#out").forEach(i => i.addEventListener("change", () => { if (i.value && i.value > state.in) state.out = i.value; render(); }));
+$$("#hDate,#fDate").forEach(i => i.addEventListener("change", () => { if (i.value) state.hDate = i.value; render(); }));
+$$("#hTime,#fTime").forEach(i => i.addEventListener("change", () => { if (i.value) state.hTime = i.value; render(); }));
+$("#fHours").addEventListener("change", e => { state.hours = Math.min(12, Math.max(2, +e.target.value || 2)); render(); });
+$$("[data-step]").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.step, d = +b.dataset.d;
+  if (k === "guests") state.guests = Math.min(4, Math.max(1, state.guests + d));
+  if (k === "hours") state.hours = Math.min(12, Math.max(2, state.hours + d));
+  render();
+}));
+$$(".js-go").forEach(b => b.addEventListener("click", () => { $("#booking").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("#name").focus({ preventScroll: true }), 600); }));
+document.addEventListener("click", e => { const p = e.target.closest("[data-pick]"); if (p) { state.room = p.dataset.pick; render(); } });
+
+/* Gửi yêu cầu */
+const note = $("#note");
+function buildMessage() {
+  const v = id => $("#" + id).value.trim();
+  if (!v("name") || !v("phone")) { note.textContent = "Vui lòng nhập họ tên và số điện thoại."; (v("name") ? $("#phone") : $("#name")).focus(); return null; }
+  const r = roomById(state.room);
+  const when = state.mode === "day"
+    ? `- Hình thức: Qua đêm\n- Nhận phòng: ${vnDate(state.in)}/${state.in.slice(0, 4)}\n- Trả phòng: ${vnDate(state.out)}/${state.out.slice(0, 4)}\n- Số khách: ${state.guests}`
+    : `- Hình thức: Theo giờ (${state.hours} giờ)\n- Ngày: ${vnDate(state.hDate)}/${state.hDate.slice(0, 4)}\n- Giờ nhận: ${state.hTime} → ${addHours(state.hTime, state.hours)}`;
+  return `Xin chào L'amant Hotel, tôi muốn đặt phòng:\n- Họ tên: ${v("name")}\n- SĐT: ${v("phone")}\n- Hạng phòng: ${r.name}\n${when}${v("msg") ? "\n- Ghi chú: " + v("msg") : ""}`;
+}
+async function send(url) {
+  const m = buildMessage(); if (!m) return;
+  try { await navigator.clipboard.writeText(m); note.textContent = "Đã sao chép nội dung đặt phòng. Hãy dán vào khung chat và bấm gửi."; }
+  catch { note.textContent = "Hãy gửi nội dung đặt phòng trong khung chat."; }
+  window.open(url, "_blank");
+}
+$("#sendZalo").onclick = () => send("https://zalo.me/" + zaloId);
+$("#sendMess").onclick = () => send("https://m.me/" + CONFIG.facebook);
+
+/* Nav, drawer */
+const nav = $("#nav"), mbar = $("#mbar");
+const onScroll = () => {
+  nav.classList.toggle("scrolled", scrollY > 40);
+  const f = $("#booking").getBoundingClientRect();
+  mbar.classList.toggle("on", scrollY > innerHeight * .8 && !(f.top < innerHeight && f.bottom > 0));
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const drawer = $("#drawer");
+$("#burger").onclick = () => drawer.classList.add("open");
+$$("[data-close], .drawer a").forEach(el => el.addEventListener("click", () => drawer.classList.remove("open")));
+
+/* Slideshow hero */
+const slides = $$("#heroBg img"), dots = $("#heroDots");
+let cur = 0, timer;
+dots.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Ảnh ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("");
+const go = i => { slides[cur].classList.remove("on"); dots.children[cur].classList.remove("on"); cur = (i + slides.length) % slides.length; slides[cur].classList.add("on"); dots.children[cur].classList.add("on"); };
+const play = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); };
+[...dots.children].forEach((d, i) => d.onclick = () => { go(i); play(); });
+play();
+
+/* Xem ảnh lớn */
+const lb = $("#lb");
+document.addEventListener("click", e => {
+  const m = e.target.closest("[data-lb]");
+  if (m) { $("img", lb).src = m.dataset.lb; $("img", lb).alt = m.dataset.cap; $("p", lb).textContent = m.dataset.cap; lb.classList.add("on"); }
+  else if (e.target === lb || e.target.closest(".lb-x")) lb.classList.remove("on");
+});
+addEventListener("keydown", e => { if (e.key === "Escape") { lb.classList.remove("on"); drawer.classList.remove("open"); } });
+
+/* Hiện dần */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".reveal").forEach(el => io.observe(el));
+
+render();
 </script>
 </body>
 </html>
